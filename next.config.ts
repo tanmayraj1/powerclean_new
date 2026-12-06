@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 /**
  * Redirects carrying the old ASP.NET site to this one.
  *
+ * Six of these came from crawling the old server directly, after a Google Ads
+ * sitelink turned up a 404 on /enquiry.aspx. That page was in neither the old
+ * sitemap nor Search Console, because nobody searches for an enquiry form —
+ * it only ever had paid traffic. The old host still answers on its own IP, so
+ * crawling it found every remaining page the other two sources could not see.
+ *
  * Built from the old site's 42-URL sitemap PLUS six URLs that earn search
  * traffic but were never listed in it — including a 2 MB brochure PDF that is
  * the site's fourth-biggest earner. Mapped 1:1 against Search Console data:
@@ -39,6 +45,11 @@ const OLD_SITE_REDIRECTS = [
       { source: "/copper-brass-cleaner.aspx", destination: "/products/power-clean-de-33", permanent: true },
       { source: "/degreaser-india.aspx", destination: "/products/power-clean-xl", permanent: true },
       { source: "/engine-cleaner.aspx", destination: "/products/power-clean-cr21", permanent: true },
+      { source: "/enquiry.aspx", destination: "/contact", permanent: true },
+      { source: "/quote.aspx", destination: "/get-consultation", permanent: true },
+      { source: "/whychooseus.aspx", destination: "/resources", permanent: true },
+      { source: "/Questions.doc", destination: "/questionnaire", permanent: true },
+      { source: "/questions.doc", destination: "/questionnaire", permanent: true },
       { source: "/enquire-housekeeping.aspx", destination: "/contact", permanent: true },
       { source: "/floor-cleaning-chemical.aspx", destination: "/products/power-clean-fc235", permanent: true },
       { source: "/gallery.aspx", destination: "/cleaning-videos", permanent: true },
